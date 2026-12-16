@@ -1,6 +1,6 @@
 {
   "name": "Stream Lab",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "scrapers": [
     {
       "id": "stream-lab-demo",
@@ -16,6 +16,23 @@
       "formats": [
         "hls",
         "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": []
+    },
+    {
+      "id": "stream-lab-auth-demo",
+      "name": "Auth Lab",
+      "description": "Diagnostic HTTP public : Bearer, refus 401, cookie fictif, POST JSON.",
+      "version": "0.3.0",
+      "author": "Stream Lab",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/auth-lab-v030.js",
+      "enabled": true,
+      "formats": [
         "mp4"
       ],
       "limited": false,
