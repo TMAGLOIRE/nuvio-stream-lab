@@ -1,6 +1,6 @@
 {
   "name": "Stream Lab",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "scrapers": [
     {
       "id": "stream-lab-demo",
@@ -49,6 +49,24 @@
       ],
       "filename": "providers/session-lab-v040.js",
       "enabled": true,
+      "formats": [
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": []
+    },
+    {
+      "id": "stream-lab-settings-demo",
+      "name": "Settings Lab",
+      "description": "Diagnostic des paramètres natifs, valeurs fictives uniquement.",
+      "version": "0.5.0",
+      "author": "Stream Lab",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/settings-lab-v050.js",
+      "enabled": true,
+      "hasSettings": true,
       "formats": [
         "mp4"
       ],
