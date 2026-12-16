@@ -1,17 +1,23 @@
 {
   "name": "Stream Lab",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "scrapers": [
     {
       "id": "stream-lab-demo",
       "name": "Stream Lab",
-      "description": "Flux de test publics Big Buck Bunny (HLS et MP4).",
-      "version": "0.1.0",
+      "description": "Tests de lecture, requêtes HTTP, qualités, audio et sous-titres.",
+      "version": "0.2.0",
       "author": "Stream Lab",
-      "supportedTypes": ["movie"],
+      "supportedTypes": [
+        "movie"
+      ],
       "filename": "providers/stream-lab.js",
       "enabled": true,
-      "formats": ["hls", "m3u8", "mp4"],
+      "formats": [
+        "hls",
+        "m3u8",
+        "mp4"
+      ],
       "limited": false,
       "disabledPlatforms": []
     }
