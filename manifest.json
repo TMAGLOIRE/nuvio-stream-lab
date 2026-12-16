@@ -1,6 +1,6 @@
 {
   "name": "Stream Lab",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "scrapers": [
     {
       "id": "stream-lab-demo",
@@ -31,6 +31,23 @@
         "movie"
       ],
       "filename": "providers/auth-lab-v030.js",
+      "enabled": true,
+      "formats": [
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": []
+    },
+    {
+      "id": "stream-lab-session-demo",
+      "name": "Session Lab",
+      "description": "Diagnostic local sans identifiants : mémoire, stockage et cycle de session simulé.",
+      "version": "0.4.0",
+      "author": "Stream Lab",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/session-lab-v040.js",
       "enabled": true,
       "formats": [
         "mp4"
