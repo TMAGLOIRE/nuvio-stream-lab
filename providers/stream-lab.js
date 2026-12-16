@@ -50,28 +50,40 @@ function inspect(url) {
 function briefLanguages(items) {
   return items.length ? items.slice(0, 5).join('/') + (items.length > 5 ? '/…' : '') : 'non listé';
 }
+// Do not assume browser timers exist in the embedded engine.
+function inspectWithBudget(url) {
+  if (typeof setTimeout !== 'function' || typeof clearTimeout !== 'function') return inspect(url);
+  return new Promise(function (resolve, reject) {
+    var timer = setTimeout(function () { reject(new Error('délai JS dépassé')); }, 5000);
+    inspect(url).then(function (info) { clearTimeout(timer); resolve(info); }, function (error) { clearTimeout(timer); reject(error); });
+  });
+}
+function elapsed(start) { return ((Date.now() - start) / 1000).toFixed(2) + 's'; }
 function hlsStream(url, label, title, fallback) {
-  return inspect(url).then(function (info) {
+  var start = Date.now();
+  return inspectWithBudget(url).then(function (info) {
     var qualities = info.heights.map(function (h) { return h + 'p'; }).join('/');
     var audio = briefLanguages(info.audio), subs = briefLanguages(info.subtitles);
-    return [{ name: 'Stream Lab | ' + label + ' HTTP OK',
+    return [{ name: 'Stream Lab | ' + label + ' HTTP OK · ' + elapsed(start),
       title: title + ' | Qualités : ' + (qualities || 'non listées') + ' | Audio : ' + audio + ' | ST : ' + subs,
       url: url, quality: 'Auto · ' + (qualities || 'non listé') + ' · A:' + audio + ' · ST:' + subs }];
   }).catch(function (error) {
     if (typeof console !== 'undefined' && console.log) console.log('[Stream Lab] ' + label + ': ' + String(error.message || error));
-    return fallback ? [{ name: 'Stream Lab | ' + label + ' secours', title: title + ' | Analyse HTTP échouée', url: url, quality: 'Auto' }] : [];
+    return fallback ? [{ name: 'Stream Lab | ' + label + ' secours · ' + elapsed(start), title: title + ' | Analyse HTTP échouée', url: url, quality: 'Auto' }] : [];
   });
 }
 function getStreams(tmdbId, mediaType, season, episode) {
   var id = String(tmdbId).trim();
   if (mediaType !== 'movie' || (id !== '10378' && id !== 'tmdb:10378')) return Promise.resolve([]);
+  var start = Date.now();
+  var hasTimers = typeof setTimeout === 'function' && typeof clearTimeout === 'function';
   return Promise.all([
     hlsStream(MUX, 'HLS', 'Big Buck Bunny — HLS adaptatif', true),
     hlsStream(APPLE, 'Audio/ST', 'Mire de test audio et sous-titres — pas le film', true)
   ]).then(function (results) {
     return results[0].concat([{
-      name: 'Stream Lab | MP4 + ST FR/EN', title: 'Big Buck Bunny — extrait 10 s, sous-titres de diagnostic',
-      url: MP4, quality: '720p', subtitles: [
+      name: 'Stream Lab | MP4 · total JS ' + elapsed(start), title: 'Big Buck Bunny — extrait 10 s, sous-titres de diagnostic',
+      url: MP4, quality: '720p · v0.2.2 · ' + (hasTimers ? 'timer JS 5s' : 'sans timer JS'), subtitles: [
         {url: SAMPLE_BASE + 'test-fr.vtt', language: 'fr', name: 'Français (test)'},
         {url: SAMPLE_BASE + 'test-en.vtt', language: 'en', name: 'English (test)'}
       ]
