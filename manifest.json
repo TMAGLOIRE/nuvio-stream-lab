@@ -1,17 +1,17 @@
 {
   "name": "Stream Lab",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "scrapers": [
     {
       "id": "stream-lab-demo",
       "name": "Stream Lab",
       "description": "Tests de lecture, requêtes HTTP, qualités, audio et sous-titres.",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "author": "Stream Lab",
       "supportedTypes": [
         "movie"
       ],
-      "filename": "providers/stream-lab.js",
+      "filename": "providers/stream-lab-v023.js",
       "enabled": true,
       "formats": [
         "hls",
