@@ -1,6 +1,6 @@
 {
   "name": "Stream Lab",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "scrapers": [
     {
       "id": "stream-lab-demo",
@@ -68,6 +68,26 @@
       "enabled": true,
       "hasSettings": true,
       "formats": [
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": []
+    },
+    {
+      "id": "stream-lab-integrated-demo",
+      "name": "Demo Lab",
+      "description": "Catalogue public de test, formats, sous-titres et diagnostic HTTP fictif.",
+      "version": "0.6.0",
+      "author": "Stream Lab",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/demo-lab-v060.js",
+      "enabled": true,
+      "hasSettings": true,
+      "formats": [
+        "hls",
+        "m3u8",
         "mp4"
       ],
       "limited": false,
